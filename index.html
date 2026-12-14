@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cofre</title>
+<style>
+  body { background:#000; color:#0f0; font-family:monospace;
+         text-align:center; padding:30px; }
+  input, button { font-size:18px; padding:10px; margin:10px;
+         background:#111; color:#0f0; border:1px solid #0f0; }
+  #msg { margin-top:20px; font-size:20px; }
+</style>
+</head>
+<body>
+  <h1>🔒 COFRE</h1>
+  <p>Digite a senha secreta:</p>
+  <input id="senha" type="password">
+  <br>
+  <button onclick="verificar()">Abrir</button>
+  <div id="msg"></div>
+
+<script>
+  // Senha escondida no código (fraqueza de propósito!)
+  const SENHA = "matrix2026";
+
+  function verificar() {
+    const digitada = document.getElementById("senha").value;
+    const msg = document.getElementById("msg");
+    if (digitada === SENHA) {
+      msg.style.color = "#0f0";
+      msg.textContent = "ACESSO CONCEDIDO ✔";
+    } else {
+      msg.style.color = "#f00";
+      msg.textContent = "ACESSO NEGADO ✘";
+    }
+  }
+</script>
+</body>
+</html>
